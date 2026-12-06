@@ -14,10 +14,10 @@ func main() {
 		return
 	}
 
-	clockIn := time.Date(2026, 12, 2, 9, 0, 0, 0, jst)
+	clockIn := time.Date(2026, 12, 1, 9, 0, 0, 0, jst)
 	clockOut := time.Date(2026, 12, 1, 19, 30, 0, 0, jst)
 
-	minutes, err := attendance.CalcWorkMinutes(clockIn, clockOut, -1)
+	minutes, err := attendance.CalcWorkMinutes(clockIn, clockOut, 60)
 	if err != nil {
 		fmt.Println("エラー:", err)
 		return
