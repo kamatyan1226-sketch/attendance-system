@@ -1,0 +1,17 @@
+services:
+  db:
+    # latest だと勝手にメジャーバージョンが上がるので、18 系に固定
+    image: postgres:18
+    environment:
+      # ローカル開発用。Go から接続するときに .env へ移す
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: attendance
+    ports:
+      - "5432:5432"
+    volumes:
+      # PostgreSQL 18 以降は保存先が /var/lib/postgresql に変わった
+      - mydb-data:/var/lib/postgresql
+
+volumes:
+  mydb-data:
