@@ -4,19 +4,22 @@ import (
 	"time"
 )
 
-// 税込み金額を計算する。引数の型は名前の後ろに書く
-func CalcWorkMinutes(start_time time.Time, end_time time.Time, break_time int) (int, error) {
-	// 出勤時間が退勤時間より後の場合
-	if start_time.After(end_time) {
+// CalcWorkMinutes は、出勤時刻・退勤時刻・休憩時間（分）から実労働時間（分）を計算する。
+// 次の場合はエラーを返す。
+//   - 退勤時刻が出勤時刻より前（ErrClockOutBeforeClockIn）
+//   - 休憩時間がマイナス（ErrNegativeBreak）
+//   - 休憩時間が勤務時間より長い（ErrBreakTooLong）
+func CalcWorkMinutes(clockIn time.Time, clockOut time.Time, breakTime int) (int, error) {
+	if clockIn.After(clockOut) {
 		return 0, ErrClockOutBeforeClockIn
 	}
 
-	if break_time < 0 {
+	if breakTime < 0 {
 		return 0, ErrNegativeBreak
 	}
-
-	if int(end_time.Sub(start_time).Minutes()) < break_time {
+	diff := int(clockOut.Sub(clockIn).Minutes())
+	if diff < breakTime {
 		return 0, ErrBreakTooLong
 	}
-	return int(end_time.Sub(start_time).Minutes()) - break_time, nil
+	return diff - breakTime, nil
 }
