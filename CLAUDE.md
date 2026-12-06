@@ -20,11 +20,18 @@ attendance-system/
 ├── backend/
 │   ├── go.mod                    # module github.com/kamatyan1226-sketch/attendance-system/backend
 │   ├── cmd/api/main.go           # API の入口
-│   └── internal/attendance/      # 勤怠計算のドメインロジック
-│       ├── calc.go
-│       └── errors.go             # エラーはここに変数として定義する
+│   └── internal/                 # 層ごとに分ける。依存の向きは handler → service → domain / repository
+│       ├── domain/attendance/    # 勤怠計算のドメインロジック（DB や HTTP を知らない純粋な計算）
+│       │   ├── calc.go
+│       │   ├── calc_test.go      # テーブル駆動テスト
+│       │   └── errors.go         # エラーはここに変数として定義する
+│       ├── service/              # 業務の流れ（予定：API の回）
+│       ├── handler/              # HTTP の入出力（予定：API の回）
+│       └── repository/           # DB アクセス、sqlc の生成コード（予定：sqlc の回）
 └── frontend/                     # 予定
 ```
+
+テストは、テスト対象と同じフォルダに `〜_test.go` として置く。
 
 ## コーディングの決めごと
 
