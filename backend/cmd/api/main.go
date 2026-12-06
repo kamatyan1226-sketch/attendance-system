@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/kamatyan1226-sketch/attendance-system/backend/internal/attendance"
+	"github.com/kamatyan1226-sketch/attendance-system/backend/internal/domain/attendance"
 )
 
 func main() {
