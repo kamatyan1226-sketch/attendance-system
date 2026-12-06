@@ -11,12 +11,12 @@ func CalcWorkMinutes(start_time time.Time, end_time time.Time, break_time int) (
 		return 0, ErrClockOutBeforeClockIn
 	}
 
-	if break_time == 0 {
+	if break_time < 0 {
 		return 0, ErrNegativeBreak
 	}
 
-	if int(end_time.Sub(start_time).Minutes) < break_time {
+	if int(end_time.Sub(start_time).Minutes()) < break_time {
 		return 0, ErrBreakTooLong
 	}
-	return int(end_time.Sub(start_time).Minutes) - break_time, nil
+	return int(end_time.Sub(start_time).Minutes()) - break_time, nil
 }
